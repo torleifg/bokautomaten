@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="nb">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Bokautomaten – dra i spaken, vinn en bok</title>
+  <meta name="description"
+    content="En bok-spilleautomat: sjanger og alder – dra i spaken og få et tilfeldig boktips." />
+  <link rel="icon"
+    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎰</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Nunito:wght@400;700;800&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <header class="topp">
+    <h1>Bok<span>automaten</span></h1>
+    <p>To hjul. Én bok. Dra i spaken og se hva lykken gir deg!</p>
+  </header>
+
+  <main>
+    <section class="automat" aria-label="Spilleautomat">
+      <div class="lys" aria-hidden="true"></div>
+
+      <div class="vindu">
+        <div class="hjul-kolonne">
+          <span class="hjul-navn">Sjanger</span>
+          <div class="hjul" data-hjul="0">
+            <div class="stripe"></div>
+          </div>
+          <div class="hold-rad">
+            <button class="pil" data-pil="0" data-retning="-1" aria-label="Forrige sjanger">◀</button>
+            <button class="hold" data-hold="0" aria-pressed="false">Hold</button>
+            <button class="pil" data-pil="0" data-retning="1" aria-label="Neste sjanger">▶</button>
+          </div>
+        </div>
+        <div class="hjul-kolonne">
+          <span class="hjul-navn">Aldersgruppe</span>
+          <div class="hjul" data-hjul="1">
+            <div class="stripe"></div>
+          </div>
+          <div class="hold-rad">
+            <button class="pil" data-pil="1" data-retning="-1" aria-label="Forrige alder">◀</button>
+            <button class="hold" data-hold="1" aria-pressed="false">Hold</button>
+            <button class="pil" data-pil="1" data-retning="1" aria-label="Neste alder">▶</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="spak-wrap">
+        <button id="spak" class="spak" aria-label="Dra i spaken">
+          <span class="spak-kule"></span>
+          <span class="spak-stang"></span>
+        </button>
+      </div>
+
+      <button id="spinn" class="spinn-knapp">🎰 Spinn!</button>
+      <p id="melding" class="melding" aria-live="polite">Trykk «Spinn!» eller mellomromstasten.</p>
+    </section>
+
+    <section id="resultat" class="resultat" aria-live="polite" hidden></section>
+
+    <section class="hylle-seksjon">
+      <h2>📚 Min hylle <span id="hylle-antall" class="merke">0</span></h2>
+      <p id="hylle-tom" class="hylle-tom">Hylla er tom. Spinn og lagre bøker du vil lese!</p>
+      <ul id="hylle" class="hylle"></ul>
+    </section>
+  </main>
+
+  <footer>
+    Data fra <a href="https://bibliografisk.bs.no/" target="_blank" rel="noopener">Bibbi Metadata API</a>
+    av <a href="https://www.bibsent.no/" target="_blank" rel="noopener">Biblioteksentralen</a>,
+    lisensiert under <a href="https://creativecommons.org/licenses/by-nc/4.0/deed.no" target="_blank" rel="noopener">CC
+      BY-NC 4.0</a>.
+  </footer>
+
+  <script src="combinations.js"></script>
+  <script src="app.js"></script>
+</body>
+
+</html>
