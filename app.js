@@ -5,7 +5,7 @@
   const USER_AGENT = `Bokautomaten (${KONTAKT})`;
 
   const API = "https://bibliografisk.bs.no/v1/publications";
-  const FASTE_FILTRE = "type:book AND level:full AND literaryForm:fiction AND datePublished:>=2010 AND language:(nob OR nno)";
+  const FASTE_FILTRE = "type:book AND level:full AND literaryForm:fiction AND datePublished:>=2020 AND language:(nob OR nno)";
   const BATCH = 50;          // antall bøker vi henter per forsøk
   const MAKS_VINDU = 10000;  // søkemotoren tillater ikke start + limit over dette
   const LAGRING = "bokautomaten-hylle";
